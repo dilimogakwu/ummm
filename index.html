@@ -346,8 +346,6 @@ const SPECIES = {
 function ring(n, turn, q, i) { return Array.from({ length: n }, (_, j) => ({ ...q, az: turn + j * TAU / n, i })); }
 function spiral(r, n, f) { const t = r() * TAU; return Array.from({ length: n }, (_, j) => { const i = j / (n - 1); return { ...f(i), az: t + j * GOLD, i }; }); }
 
-const FIRST = 'Velvet,Moon,Ember,Paper,Honey,Static,Silver,Midnight,Neon,Winter,Sugar,Coral,Ghost,Satin,Copper,Echo,Lunar,Opal,Quiet,Wild'.split(',');
-const LAST = 'Lantern,Whisper,Signal,Tide,Waltz,Orbit,Cinder,Lullaby,Comet,Letter,Halo,Riddle,Parade,Mirage,Sonnet,Cascade,Pixel,Reverie,Spark,Dusk'.split(',');
 
 function plant(seed) {
   const r = rng(seed), pick = a => a[r() * a.length | 0], j = (x, k) => x * (1 + (r() * 2 - 1) * k);
@@ -390,7 +388,7 @@ function plant(seed) {
       else { const u = r() * 2 - .7, q = Math.sqrt(Math.max(0, 1 - Math.min(1, u * u))), R = .3 + r() * .4; put(main, 'ball', f, 'breath', [Math.cos(a) * q * R, u * R * .8, Math.sin(a) * q * R, j(.05, .4)], [1, .2, r() * .5, 0], Z, Z, pal); } }
   }
 
-  const roll = r(), title = `${pick(FIRST)} ${pick(LAST)}`;
+  const roll = r();
   const shape = roll < .45 ? 'single' : roll < .7 ? 'trio' : 'bouquet';
   const palA = shift(PAL[pick(SPECIES[lead].pal)]);
   let R, mid, label = lead[0].toUpperCase() + lead.slice(1);
@@ -405,7 +403,7 @@ function plant(seed) {
       const p2 = [Math.cos(a) * q, h, Math.sin(a) * q];
       const f = flower(lead, { p0: base, p1: [p2[0] * .1, -1.5, p2[2] * .1], p2, rad: .055 }, j(.98, .1), norm([p2[0], 1, p2[2]]), k * .9, 1, k && r() < .3 ? shift(PAL[pick(SPECIES[lead].pal)]) : palA);
       leaf(f, .45 + .1 * k, a + 1, 1.1, .22); leaf(f, .66, a - 1.4, .95, .2); }
-    R = 2.45; mid = -.1; label += ' trio';
+    R = 2.45; mid = -.1;
   } else {
     const n = 7 + r() * 4 | 0, kinds = [lead, pick(names), pick(names), pick(names)], pals = {}; pals[lead] = palA; kinds.forEach(k => pals[k] = pals[k] || shift(PAL[pick(SPECIES[k].pal)]));
     const t0 = r() * TAU, dome = (el, az, d) => { const v = [Math.cos(el) * Math.cos(az), Math.sin(el), Math.cos(el) * Math.sin(az)]; return [v, [v[0] * d, v[1] * d - .55, v[2] * d]]; };
@@ -424,7 +422,7 @@ function plant(seed) {
   if (fly) for (const s of [-1, 1]) put(main, 'wing', 0, 'butterfly', [s, 0, 0, 0], Z, Z, Z, fp);
   if (shape !== 'bouquet' && r() < .5) flowers.forEach((_, f) => { for (let k = 0; k < 16; k++)     // glowing tendrils
     put(thin, 'strand', f, lead, [r() * TAU, .35, mix(1.1, 2.2, r()), -.1], [mix(.8, 1.35, r()), mix(.15, .42, r()), mix(.6, 1.7, r()) * (r() < .5 ? -1 : 1), .016], Z, Z, palA); });
-  return { seed, main: new Float32Array(main), thin: new Float32Array(thin), tiny: new Float32Array(tiny), flowers, R, mid, fly, pal: palA, kind: lead, name: `${label} ‘${title}’`, last: Math.max(...flowers.map(f => f.delay)) };
+  return { seed, main: new Float32Array(main), thin: new Float32Array(thin), tiny: new Float32Array(tiny), flowers, R, mid, fly, pal: palA, kind: lead, name: label, last: Math.max(...flowers.map(f => f.delay)) };
 }
 
 /* -------------------------------------------------------------------- WebGL */
