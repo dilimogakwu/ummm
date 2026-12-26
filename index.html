@@ -21,7 +21,7 @@ canvas:active{cursor:grabbing}
 canvas:focus-visible{outline:2px solid var(--tint);outline-offset:-3px}
 footer{position:fixed;z-index:1;inset:auto 0 0 0;display:grid;grid-template-columns:1fr auto 1fr;gap:14px 24px;align-items:center;pointer-events:none;
  padding:16px max(24px,env(safe-area-inset-right,0px)) max(24px,env(safe-area-inset-bottom,0px)) max(24px,env(safe-area-inset-left,0px))}
-h1{font-size:18px;font-weight:500;letter-spacing:-.045em;margin:0;color:var(--tint);text-shadow:0 0 12px #000,0 0 4px #000}
+h1{font-size:18px;line-height:1.25;max-width:24em;text-wrap:balance;font-weight:500;letter-spacing:-.045em;margin:0;color:var(--tint);text-shadow:0 0 12px #000,0 0 4px #000}
 nav{grid-column:2;display:grid;grid-template-columns:repeat(3,124px);gap:4px;pointer-events:auto}
 button{height:48px;padding:0;border:0;border-radius:18px;background:#140d12;color:#cfc3c8;font:500 17px/1 Inter,system-ui,sans-serif;letter-spacing:-.085em;word-spacing:.1em;white-space:nowrap;cursor:pointer;touch-action:manipulation}
 button:hover{color:#fff;background:#21171e}
@@ -412,7 +412,9 @@ function plant(seed) {
       const f = flower(kd, st(v, p), j(.74, .1), norm([v[0], v[1] + .25, v[2]]), k * .32, 1, pals[kd]);
       leaf(f, .72, k * 2 + 1, .8, .2); if (k % 2) leaf(f, .58, k * 2 + 3, .95, .22); }
     for (let k = 0; k < 4; k++) { const [v, p] = dome(.55 + r() * .7, t0 + 1.1 + k * TAU / 4, 2.35); filler(st(v, p), v, .8 + k * .4); }
-    R = 2.85; mid = -.4; label = 'Bouquet';
+    R = 2.85; mid = -.4; 
+    const inIt = [...new Set(flowers.map(f => f.kind === 'breath' ? 'baby’s\u00a0breath' : f.kind))];       // name every kind that made it in
+    label = inIt.length > 1 ? inIt.slice(0, -1).join(', ') + ' and ' + inIt.at(-1) : inIt[0]; label = label[0].toUpperCase() + label.slice(1);
   }
   const petal = palA, nd = shape === 'bouquet' ? 16 : 24;
   for (let k = 0; k < nd; k++) put(main, 'drift', 0, lead, [r() * TAU, 0, mix(.55, 1.35, r()), mix(.018, .045, r())], [.34, .15, 0, 0], Z, [0, 0, 0, j(1, .3)], petal);
